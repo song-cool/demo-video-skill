@@ -1,0 +1,36 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Taskboard 소개 영상 나레이션 원고 v1</title><style>
+:root{--bg:#f6f6f4;--fg:#1d1d1f;--mut:#6b6b70;--line:#e2e2de;--card:#fff;--n:#f1f4fb;--acc:#b4321f;
+--ok:#1f7a4d;--okbg:#e6f4ec;--warn:#8a4b00;--warnbg:#fff1dc;--pt:#e8eefc;--ptfg:#2347a8;--bad:#b4321f;--badbg:#fde8e4;
+--black:#1f1f1f;--blackfg:#fff;--blacksub:#62a4ff}
+@media (prefers-color-scheme:dark){:root{--bg:#151516;--fg:#ececee;--mut:#9a9aa2;--line:#2c2c30;--card:#1e1e20;--n:#1d2330;
+--acc:#ff7a5c;--ok:#7ad3a3;--okbg:#18301f;--warn:#ffc27a;--warnbg:#3a2a12;--pt:#1f2a44;--ptfg:#9db8ff;--bad:#ff8a73;--badbg:#3a1c17}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,"Apple SD Gothic Neo","Pretendard",sans-serif}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 24px}
+h1{margin:0;font-size:19px}header p{margin:4px 0 0;color:var(--mut);font-size:13px}
+main{max-width:1500px;margin:0 auto;padding:0 24px 80px}h2{margin:30px 0 10px;font-size:17px}h2 small{color:var(--mut);font-weight:400}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);font-size:14px}
+td,th{border-top:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}th{background:var(--n);font-weight:600}
+tr.done td:first-child{color:var(--ok)}table.dec td:first-child{white-space:nowrap}table.dec td:nth-child(2){min-width:8em}
+table.nar td:nth-child(2){min-width:9em}table.nar td:nth-child(4),table.nar td:nth-child(5){white-space:nowrap}td ul{margin:0;padding-left:18px}
+.scene{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0}
+.pic img,.fr img{width:100%;display:block;border-radius:6px;border:1px solid var(--line);cursor:zoom-in}
+.card{background:var(--black);color:var(--blackfg);border-radius:6px;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;aspect-ratio:16/9;font-size:22px;text-align:center;padding:12px}
+.card small{color:var(--blacksub);font-size:13px}
+.head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.sid{font-weight:700;font-size:17px}.ttl{font-weight:600}.dur{color:var(--mut);margin-left:auto}
+.tc,.src,.mut{color:var(--mut)}.src{margin-left:auto;font-size:13px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.tag{font-size:12px;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.info{background:var(--pt);color:var(--ptfg)}.ok{background:var(--okbg);color:var(--ok)}.warn{background:var(--warnbg);color:var(--warn)}.bad{background:var(--badbg);color:var(--bad)}
+.badge{background:var(--acc);color:#fff;border-radius:99px;padding:0 8px;font-weight:600}
+.act{margin:8px 0 10px}.desc{margin:4px 0 8px}
+.n{background:var(--n);border-radius:8px;padding:8px 12px;margin:6px 0}.n p{margin:2px 0 0}.n .ko{color:var(--mut)}.n b{margin-right:6px}
+.n.none{background:transparent;border:1px dashed var(--line);color:var(--mut)}
+.note{color:var(--acc);font-size:13px;margin:8px 0 0}.note p{margin:2px 0}
+.fr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.fr .card{grid-column:1/-1;aspect-ratio:32/9}
+ul.found{margin:6px 0;padding-left:20px}code{font-size:13px}
+.yes{color:var(--ok);font-weight:600}.no{color:var(--bad);font-weight:600}
+#zoom{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;cursor:zoom-out;z-index:9}
+#zoom img{max-width:96vw;max-height:94vh}
+@media (max-width:860px){.scene{grid-template-columns:1fr}.fr{grid-template-columns:1fr}main,header{padding-left:16px;padding-right:16px}
+table{display:block;overflow-x:auto}}
+</style></head><body><header><h1>Taskboard 소개 영상 나레이션 원고 v1</h1><p>음성: 영어 Andrew +10% · sec 은 실제로 만든 음성 길이, 없으면 단어 수로 추정 · 문장 4개 · 합 19초 · 칸을 넘는 문장 1개</p></header><main><h2>원고</h2><table class="nar"><tr><th>#</th><th>장면 (출력 시각)</th><th>문장 EN / KO</th><th>길이</th><th>맞음?</th></tr><tr><td><b>V1</b></td><td>S1 Projects 목록<br><span class="mut">0:02.5</span></td><td><div class="n" style="margin:0"><p class="en">Every project lives in one list, with its owner and the last update.</p><p class="ko">모든 프로젝트가 담당자와 마지막 수정일과 함께 한 목록에 있습니다.</p></div></td><td>4.1초 <span class="mut">측정</span></td><td><span class="yes">예</span> <span class="mut">(6초 칸)</span></td></tr><tr><td><b>V2</b></td><td>S2 새 문서<br><span class="mut">0:08.5</span></td><td><div class="n" style="margin:0"><p class="en">Start a new document right from the project. Give it a title and create it.</p><p class="ko">프로젝트에서 바로 새 문서를 시작합니다. 제목을 쓰고 만듭니다.</p></div></td><td>5.5초 <span class="mut">추정</span></td><td><span class="yes">예</span> <span class="mut">(8초 칸)</span></td></tr><tr><td><b>V3</b></td><td>S3 만든 문서<br><span class="mut">0:16.5</span></td><td><div class="n" style="margin:0"><p class="en">It opens right away, ready to share.</p><p class="ko">바로 열리고, 공유할 준비가 됩니다.</p></div></td><td>2.4초 <span class="mut">측정</span></td><td><span class="yes">예</span> <span class="mut">(4초 칸)</span></td></tr><tr><td><b>V4</b></td><td>S4 보고서<br><span class="mut">0:20.5</span></td><td><div class="n" style="margin:0"><p class="en">Reports build themselves from the documents in the project, so the whole team sees the same numbers every Monday morning.</p><p class="ko">보고서는 프로젝트 안의 문서로 저절로 만들어져, 팀 전체가 월요일 아침마다 같은 숫자를 봅니다.</p></div></td><td>7.3초 <span class="mut">추정</span></td><td><span class="no">아니오</span> <span class="mut">(5초 칸, +2.3초)</span></td></tr></table></main><div id="zoom" onclick="this.style.display='none'"><img alt=""></div><script>function zoom(i){const z=document.getElementById("zoom");z.querySelector("img").src=i.src;z.style.display="flex"}</script></body></html>

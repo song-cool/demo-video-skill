@@ -1,0 +1,40 @@
+{
+  "kind": "storyboard",
+  "title": "Taskboard 소개 영상 스토리보드 v1",
+  "summary": ["촬영 전 검토용. 캡처는 카메라 밖 탐색 화면(가짜 데이터)", "나레이션은 초안"],
+  "out": "sample_storyboard",
+  "decisions": [
+    {"id": "D1", "what": "촬영 계정", "status": "데모 계정 두 개가 있다. 하나는 문서를 만들고, 하나는 승인한다.", "options": "**결정:** u1 = 작성자, u0 = 승인자", "done": true},
+    {"id": "D2", "what": "데이터를 바꾸는 장면", "status": "문서 만들기, 보고서 생성, 공유.", "options": ["A. 실제로 누른다 (데모 워크스페이스라 괜찮음)", "B. 누르기 직전에서 끊고 결과 화면은 미리 만든 것으로"], "done": false},
+    {"id": "D3", "what": "보고서 생성 대기", "status": "약 40초 걸린다.", "options": "**결정:** 녹화는 계속, 편집에서 배지 ×12 로 빨리 감기", "done": true}
+  ],
+  "blocks": [
+    {"title": "01 Create a document", "scenes": [
+      {"id": "T1", "title": "제목 카드", "card": {"title": "01  Create a document", "sub": "2.5초"}, "duration": "2.5초"},
+      {"id": "S1", "title": "Projects 목록", "image": "img/01_projects.png", "tags": [{"text": "읽기만", "tone": "ok"}, "메시지 1"],
+       "action": "왼쪽 메뉴 Projects 클릭 → 목록 전체 2초 → Website redesign 줄에 커서", "duration": "약 6초",
+       "narration": {"en": "Every project lives in one list, with its owner and the last update.", "ko": "모든 프로젝트가 담당자와 마지막 수정일과 함께 한 목록에 있습니다.", "speech_sec": 4.1}},
+      {"id": "S2", "title": "새 문서 창", "image": "img/02_dialog.png", "boxes": [[1080, 20, 1270, 40]],
+       "tags": [{"text": "데이터 변경", "tone": "warn"}, "메시지 1·2"],
+       "action": "New document → 제목 한 글자씩 입력 → Create", "duration": "약 8초",
+       "narration": {"en": "Start a new document right from the project. Give it a title and create it.", "ko": "프로젝트에서 바로 새 문서를 시작합니다. 제목을 쓰고 만듭니다.", "speech_sec": 4.6},
+       "note": "점선 상자: 오른쪽 위 이름은 편집에서 가린다. Create 는 DRY 에서 누르지 않음"}
+    ]},
+    {"title": "02 Generate a report", "scenes": [
+      {"id": "S3", "title": "만든 문서", "image": "img/03_document.png", "tags": [{"text": "읽기만", "tone": "ok"}],
+       "action": "문서가 열린 채로 1초 → Share 에 커서", "duration": "약 4초",
+       "narration": [{"id": "V3", "en": "It opens right away, ready to share.", "ko": "바로 열리고, 공유할 준비가 됩니다.", "speech_sec": 2.4}]},
+      {"id": "S4", "title": "보고서 생성", "image": "img/04_report.png", "tags": [{"text": "데이터 변경", "tone": "warn"}, {"text": "×12", "tone": "info"}],
+       "action": "Reports → Generate → 진행 막대 (빨리 감기) → 완료", "duration": "약 7초",
+       "narration": {"en": "Reports build themselves from the documents in the project.", "ko": "보고서는 프로젝트 안의 문서로 저절로 만들어집니다.", "speech_sec": 3.8},
+       "note": ["생성 40초 → ×12 배지", "진행 막대가 42% 에서 한 번 멈춘 적 있음 (아래 이상한 점)"]}
+    ]}
+  ],
+  "tables": [
+    {"title": "메시지 → 장면", "columns": ["#", "메시지", "장면"], "rows": [["1", "한 곳에서 프로젝트와 문서를 관리한다", "S1 · S2"], ["2", "보고서는 저절로 만들어진다", "S2 · S4"]]}
+  ],
+  "found": [
+    "보고서 진행 막대가 42% 에서 10초쯤 멈췄다가 바로 완료로 넘어감",
+    "새 문서 창의 Template 기본값이 `Blank` 인데 목록에는 `Empty` 로 보임"
+  ]
+}

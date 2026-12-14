@@ -1,0 +1,36 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Taskboard 도우미 질문 검토 v1</title><style>
+:root{--bg:#f6f6f4;--fg:#1d1d1f;--mut:#6b6b70;--line:#e2e2de;--card:#fff;--n:#f1f4fb;--acc:#b4321f;
+--ok:#1f7a4d;--okbg:#e6f4ec;--warn:#8a4b00;--warnbg:#fff1dc;--pt:#e8eefc;--ptfg:#2347a8;--bad:#b4321f;--badbg:#fde8e4;
+--black:#1f1f1f;--blackfg:#fff;--blacksub:#62a4ff}
+@media (prefers-color-scheme:dark){:root{--bg:#151516;--fg:#ececee;--mut:#9a9aa2;--line:#2c2c30;--card:#1e1e20;--n:#1d2330;
+--acc:#ff7a5c;--ok:#7ad3a3;--okbg:#18301f;--warn:#ffc27a;--warnbg:#3a2a12;--pt:#1f2a44;--ptfg:#9db8ff;--bad:#ff8a73;--badbg:#3a1c17}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,"Apple SD Gothic Neo","Pretendard",sans-serif}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 24px}
+h1{margin:0;font-size:19px}header p{margin:4px 0 0;color:var(--mut);font-size:13px}
+main{max-width:1500px;margin:0 auto;padding:0 24px 80px}h2{margin:30px 0 10px;font-size:17px}h2 small{color:var(--mut);font-weight:400}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);font-size:14px}
+td,th{border-top:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}th{background:var(--n);font-weight:600}
+tr.done td:first-child{color:var(--ok)}table.dec td:first-child{white-space:nowrap}table.dec td:nth-child(2){min-width:8em}
+table.nar td:nth-child(2){min-width:9em}table.nar td:nth-child(4),table.nar td:nth-child(5){white-space:nowrap}td ul{margin:0;padding-left:18px}
+.scene{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0}
+.pic img,.fr img{width:100%;display:block;border-radius:6px;border:1px solid var(--line);cursor:zoom-in}
+.card{background:var(--black);color:var(--blackfg);border-radius:6px;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;aspect-ratio:16/9;font-size:22px;text-align:center;padding:12px}
+.card small{color:var(--blacksub);font-size:13px}
+.head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.sid{font-weight:700;font-size:17px}.ttl{font-weight:600}.dur{color:var(--mut);margin-left:auto}
+.tc,.src,.mut{color:var(--mut)}.src{margin-left:auto;font-size:13px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.tag{font-size:12px;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.info{background:var(--pt);color:var(--ptfg)}.ok{background:var(--okbg);color:var(--ok)}.warn{background:var(--warnbg);color:var(--warn)}.bad{background:var(--badbg);color:var(--bad)}
+.badge{background:var(--acc);color:#fff;border-radius:99px;padding:0 8px;font-weight:600}
+.act{margin:8px 0 10px}.desc{margin:4px 0 8px}
+.n{background:var(--n);border-radius:8px;padding:8px 12px;margin:6px 0}.n p{margin:2px 0 0}.n .ko{color:var(--mut)}.n b{margin-right:6px}
+.n.none{background:transparent;border:1px dashed var(--line);color:var(--mut)}
+.note{color:var(--acc);font-size:13px;margin:8px 0 0}.note p{margin:2px 0}
+.fr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.fr .card{grid-column:1/-1;aspect-ratio:32/9}
+ul.found{margin:6px 0;padding-left:20px}code{font-size:13px}
+.yes{color:var(--ok);font-weight:600}.no{color:var(--bad);font-weight:600}
+#zoom{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;cursor:zoom-out;z-index:9}
+#zoom img{max-width:96vw;max-height:94vh}
+@media (max-width:860px){.scene{grid-template-columns:1fr}.fr{grid-template-columns:1fr}main,header{padding-left:16px;padding-right:16px}
+table{display:block;overflow-x:auto}}
+</style></head><body><header><h1>Taskboard 도우미 질문 검토 v1</h1><p>촬영할 질문만 카메라 밖에서 3번 돌려 같은 답일 때만 찍는다 · 질문은 일반 사용자 말투 (컬럼명·코드 금지) · 질문 3개 · 통과 1 · 실패 1 · 보류 1</p></header><main><h2>질문</h2><section class="box"><div class="head"><span class="sid">Q1</span></div><div class="tags"><span class="tag ok">통과</span><span class="tag info">도우미 채팅</span><span class="tag ok">3회 숫자 같음</span></div><div class="n"><p class="en">Which projects have the most overdue tasks this month?</p><p class="ko">이번 달 기한 지난 일이 가장 많은 프로젝트는 어디야?</p></div><p class="act"><b>의견</b> 숫자로 답이 나와 화면이 분명하다. 그대로 쓴다.</p><table><tr><th>회차</th><th>경로</th><th>응답 초</th><th>언어</th><th>숫자</th><th>판정</th></tr><tr><td>1</td><td>보고서 조회</td><td>21</td><td>영어</td><td>Website redesign 7, Q4 planning 4</td><td><span class="tag ok">통과</span></td></tr><tr><td>2</td><td>보고서 조회</td><td>24</td><td>영어</td><td>Website redesign 7, Q4 planning 4</td><td><span class="tag ok">통과</span></td></tr><tr><td>3</td><td>보고서 조회</td><td>19</td><td>영어</td><td>Website redesign 7, Q4 planning 4</td><td><span class="tag ok">통과</span></td></tr></table></section><section class="box"><div class="head"><span class="sid">Q2</span></div><div class="tags"><span class="tag bad">실패</span><span class="tag info">도우미 채팅 (Q1 다음)</span><span class="tag bad">숫자 다름</span></div><div class="n"><p class="en">For that project, who has the most tasks waiting?</p><p class="ko">그 프로젝트에서 대기 중인 일이 가장 많은 사람은 누구야?</p></div><p class="act"><b>의견</b> 이어 묻는 흐름은 자연스럽지만 숫자가 매번 달라 영상에 틀린 숫자가 나갈 수 있다. 뺀다.</p><table><tr><th>회차</th><th>경로</th><th>응답 초</th><th>언어</th><th>숫자</th><th>판정</th></tr><tr><td>1</td><td>문서 검색</td><td>33</td><td>영어</td><td>Sam Lee 5</td><td><span class="tag ok">통과</span></td></tr><tr><td>2</td><td>문서 검색</td><td>41</td><td>영어</td><td>Sam Lee 3</td><td><span class="tag bad">실패</span></td></tr><tr><td>3</td><td>보고서 조회</td><td>28</td><td>한국어</td><td>Alex Kim 4</td><td><span class="tag bad">실패</span></td></tr></table><div class="note"><p>3회차는 영어로 물었는데 한국어로 답함 (아래 이상한 점)</p></div></section><section class="box"><div class="head"><span class="sid">Q3</span></div><div class="tags"><span class="tag warn">보류</span><span class="tag info">도우미 채팅</span></div><div class="n"><p class="en">Summarize this week&#x27;s progress in three bullet points.</p><p class="ko">이번 주 진행 상황을 세 줄로 요약해 줘.</p></div><p class="act"><b>의견</b> 예비 질문. 시간이 남으면 시험.</p><p class="mut">아직 안 돌림</p></section><h2>제품 이상한 점</h2><ul class="found"><li>영어 질문에 한국어로 답한 적 있음 (Q2 3회차)</li></ul></main><div id="zoom" onclick="this.style.display='none'"><img alt=""></div><script>function zoom(i){const z=document.getElementById("zoom");z.querySelector("img").src=i.src;z.style.display="flex"}</script></body></html>

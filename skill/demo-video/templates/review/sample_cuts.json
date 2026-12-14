@@ -1,0 +1,16 @@
+{
+  "kind": "cuts",
+  "title": "Taskboard 소개 영상 구간표 v1",
+  "summary": "편집 후 검토용. 프레임은 편집된 영상에서 뽑았다",
+  "out": "sample_cuts",
+  "video": "demo_clip_v1.mp4",
+  "timeline": "sample_cuts_timeline.json",
+  "sources": ["take1", "take2"],
+  "extra": {
+    "0": {"desc": "Projects 목록을 열고 줄 위로 커서", "narration": {"en": "Every project lives in one list.", "ko": "모든 프로젝트가 한 목록에 있습니다."}, "mask": "오른쪽 위 사용자 이름"},
+    "Type the title": {"desc": "새 문서 제목 입력 (×2)", "mask": "오른쪽 위 사용자 이름"},
+    "Report is generating": {"desc": "보고서 생성 대기, 빨리 감기"},
+    "3": {"desc": "공유 창", "narration": {"en": "Share it with your team in one click.", "ko": "한 번에 팀과 공유합니다."}}
+  },
+  "found": ["공유 창이 열릴 때 0.3초 깜빡임"]
+}

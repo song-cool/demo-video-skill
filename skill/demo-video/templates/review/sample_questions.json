@@ -1,0 +1,25 @@
+{
+  "kind": "questions",
+  "title": "Taskboard 도우미 질문 검토 v1",
+  "summary": ["촬영할 질문만 카메라 밖에서 3번 돌려 같은 답일 때만 찍는다", "질문은 일반 사용자 말투 (컬럼명·코드 금지)"],
+  "out": "sample_questions",
+  "rows": [
+    {"id": "Q1", "question": "Which projects have the most overdue tasks this month?", "ko": "이번 달 기한 지난 일이 가장 많은 프로젝트는 어디야?",
+     "target": "도우미 채팅", "opinion": "숫자로 답이 나와 화면이 분명하다. 그대로 쓴다.", "verdict": "통과",
+     "runs": [
+       {"n": 1, "path": "보고서 조회", "secs": 21, "lang": "영어", "numbers": ["Website redesign 7", "Q4 planning 4"], "verdict": "통과"},
+       {"n": 2, "path": "보고서 조회", "secs": 24, "lang": "영어", "numbers": ["Website redesign 7", "Q4 planning 4"], "verdict": "통과"},
+       {"n": 3, "path": "보고서 조회", "secs": 19, "lang": "영어", "numbers": ["Website redesign 7", "Q4 planning 4"], "verdict": "통과"}
+     ]},
+    {"id": "Q2", "question": "For that project, who has the most tasks waiting?", "ko": "그 프로젝트에서 대기 중인 일이 가장 많은 사람은 누구야?",
+     "target": "도우미 채팅 (Q1 다음)", "opinion": "이어 묻는 흐름은 자연스럽지만 숫자가 매번 달라 영상에 틀린 숫자가 나갈 수 있다. 뺀다.", "verdict": "실패",
+     "runs": [
+       {"n": 1, "path": "문서 검색", "secs": 33, "lang": "영어", "numbers": ["Sam Lee 5"], "verdict": "통과"},
+       {"n": 2, "path": "문서 검색", "secs": 41, "lang": "영어", "numbers": ["Sam Lee 3"], "verdict": "실패"},
+       {"n": 3, "path": "보고서 조회", "secs": 28, "lang": "한국어", "numbers": ["Alex Kim 4"], "verdict": "실패"}
+     ], "note": "3회차는 영어로 물었는데 한국어로 답함 (아래 이상한 점)"},
+    {"id": "Q3", "question": "Summarize this week's progress in three bullet points.", "ko": "이번 주 진행 상황을 세 줄로 요약해 줘.",
+     "target": "도우미 채팅", "opinion": "예비 질문. 시간이 남으면 시험.", "verdict": "보류", "runs": []}
+  ],
+  "found": ["영어 질문에 한국어로 답한 적 있음 (Q2 3회차)"]
+}
