@@ -3,11 +3,12 @@
 
 사용 (저장소 맨 위에서):  python3 tools/build_release.py
 결과:
-  dist/demo-video-skill_<판>.zip      스킬 (맨 위 폴더 demo-video/, MANUAL.html 포함). Notion 판 목록에 붙인다
+  dist/demo-video-skill_<판>.zip      사내 Notion 배포용 스킬 (맨 위 폴더 demo-video/, MANUAL.html · CHANNEL=notion 포함). 판 목록에 붙인다
   dist/DEMO_VIDEO_MANUAL_<판>.html     설명서만 (Notion 페이지에 붙인다)
 - 판은 skill/demo-video/VERSION 에서 읽는다. 같은 판의 결과물이 이미 있으면 멈춘다 (덮어쓰지 않음, --force 로만).
 - zip 은 파일 순서·시각을 고정해 같은 내용이면 같은 SHA-256 이 나온다.
-- 설치는 Notion 페이지의 '설치 순서'(docs/INSTALL_GUIDE.md 와 같은 글)를 Claude 가 읽고 한다.
+- 사내 설치는 Notion 페이지의 '설치 순서'(docs/INSTALL_GUIDE.md 와 같은 글)를 Claude 가 읽고 한다.
+- 공개 GitHub 경로는 이 도구가 필요 없다: 태그 vX.Y.Z 를 올리면 install.sh · update.sh 가 그 태그를 받는다.
 """
 import argparse, hashlib, io, os, sys, zipfile
 
@@ -55,6 +56,7 @@ def build_zip(version):
             exe = os.path.splitext(full)[1] in EXEC_EXT or os.access(full, os.X_OK)
             add(arc, open(full, "rb").read(), exe)
         add("MANUAL.html", manual_html(version).encode("utf-8"))
+        add("CHANNEL", b"notion\n")   # 사내 Notion 배포본 표시: 판 확인을 GitHub 이 아니라 Notion 페이지로 한다
     return buf.getvalue(), len(files) + 1
 
 

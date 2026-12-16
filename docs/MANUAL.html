@@ -51,7 +51,7 @@ pre code{background:none;padding:0}
 <h1>demo-video 사용 설명서</h1>
 <p>판 {{VERSION}} · 웹 서비스 시연 영상을 Claude Code 가 찍고 편집하는 스킬</p>
 <nav>
-<a href="#what">무엇을 하나</a><a href="#ready">준비</a><a href="#call">부르기</a><a href="#flow">진행 순서</a>
+<a href="#what">무엇을 하나</a><a href="#install">설치·업데이트</a><a href="#ready">준비</a><a href="#call">부르기</a><a href="#flow">진행 순서</a>
 <a href="#rec">녹화는 이렇게 된다</a><a href="#edit">편집</a><a href="#voice">나레이션·자막</a><a href="#roles">나와 Claude</a>
 <a href="#rules">지켜지는 것</a><a href="#help">막힐 때</a><a href="#dev">개발자용</a>
 </nav>
@@ -75,6 +75,15 @@ pre code{background:none;padding:0}
 <tr><td>튜토리얼</td><td>실제 속도, 단계 번호, 클릭 위치가 잘 보이게</td><td>따라 할 수 있는 만큼</td></tr>
 </table>
 <p class="mut">이미 다른 도구로 찍어 둔 영상이 있으면 편집만 맡겨도 됩니다.</p>
+
+<h2 id="install">설치·업데이트</h2>
+<p>받는 곳이 두 군데입니다. 어느 쪽이든 내용은 같고, 받은 곳에 따라 업데이트 확인도 그쪽에서 합니다.</p>
+<table>
+<tr><th>받는 곳</th><th>설치</th><th>업데이트</th></tr>
+<tr><td>GitHub (공개)</td><td>터미널에서 한 줄: <code>curl -fsSL https://raw.githubusercontent.com/song-cool/demo-video-skill/main/install.sh | zsh</code></td><td><code>/demo-video</code> 를 부르면 하루 한 번 새 판을 확인하고, 있으면 바뀐 점을 보여 주며 업데이트할지 묻습니다</td></tr>
+<tr><td>사내 Notion</td><td>Claude Code 에 Notion 페이지 링크를 주고 설치해 달라고 합니다. 판 목록의 zip 을 받으면 Claude 가 깝니다</td><td>같은 방법으로 다시 하면 판을 비교해 새 판만 깝니다. 부를 때 Notion 을 읽을 수 있으면 새 판을 알려 줍니다</td></tr>
+</table>
+<p>어느 쪽이든 앞 판은 지우지 않고 휴지통으로 옮깁니다.</p>
 
 <h2 id="ready">준비</h2>
 <p>설치가 끝나면 Claude 가 점검 도구를 돌려 빠진 것을 알려 줍니다. 직접 확인하려면 터미널에서 이렇게 합니다.</p>
@@ -215,6 +224,7 @@ pre code{background:none;padding:0}
   MANUAL.html       이 설명서
   VERSION
   scripts/doctor.sh 설치 점검
+  scripts/update.sh 새 판 확인·업데이트 (GitHub 태그. 사내 Notion 판은 CHANNEL 파일로 구분)
   scripts/review_html.py   검토 HTML 한 양식 (storyboard · questions · narration · cuts)
   scripts/shoot/    vdrive.js  가상 커서·타이핑 (aside repl 앞에 붙이는 prelude)
                     lib.js     장면 도우미 (navTo · want · commit · preflight …)
@@ -242,7 +252,7 @@ pre code{background:none;padding:0}
 <li>가상 화면은 macOS 비공개 API 입니다. OS 업데이트로 깨질 수 있어 모니터가 모자랄 때만 씁니다. macOS 는 그 화면 자리를 크기별로 기억하므로 크기는 1600×2100pt 로 고정했습니다.</li>
 </ul>
 <h3>고치려면</h3>
-<p>스킬 zip 은 Notion 의 demo-video 페이지 판 목록에 판별로 올라가 있습니다. 설치되는 스킬 폴더 그대로라, 받아서 열어 보거나 고쳐 볼 수 있습니다. 고친 것을 모두에게 나누려면 페이지 작성자에게 보내 주세요. 새 판으로 묶어 올립니다. 판 번호는 <code>X.Y.Z</code> 로, 문서 문장만 고치면 Z, 단계·규칙·도구를 더하거나 바꾸면 Y, 설치 위치나 부르는 법이 바뀌면 X 를 올립니다.</p>
+<p>원본은 GitHub 공개 저장소 <a href="https://github.com/song-cool/demo-video-skill">song-cool/demo-video-skill</a> 에 있습니다(MIT 라이선스). 고칠 점은 이슈나 풀 리퀘스트로 보내 주세요. 사내 판은 같은 내용을 Notion 에도 올립니다. 판 번호는 <code>X.Y.Z</code> 로, 문서 문장만 고치면 Z, 단계·규칙·도구를 더하거나 바꾸면 Y, 설치 위치나 부르는 법이 바뀌면 X 를 올립니다.</p>
 </div>
 
 </main>

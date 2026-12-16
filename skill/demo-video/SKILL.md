@@ -12,6 +12,11 @@ description: 웹 서비스 시연 영상을 촬영부터 편집까지 만든다.
 | 촬영 | [shoot.md](shoot.md) | 녹화 원본이 아직 없을 때. 탐색 → 시나리오 확정 → 비율 → 드라이런·스토리보드 검토 → 녹화 |
 | 편집 | [edit.md](edit.md) | 녹화 원본이 있을 때 (이 스킬로 찍었든, 사용자가 다른 도구로 찍었든) |
 
+**시작할 때 새 판을 확인한다.** 스킬을 부르면 맨 먼저 `zsh ~/.claude/skills/demo-video/scripts/update.sh check` 를 돌린다. 하루에 한 번만 실제로 확인하고 몇 초 걸린다.
+- `UPDATE_AVAILABLE <내 판> <새 판>`: 아래 줄의 바뀐 점을 세 줄 안으로 줄여 보여 주고 "업데이트할까요?" 한 번 묻는다. 예 → `update.sh apply` 를 돌리고, 이 SKILL.md 를 다시 읽은 뒤 하던 일을 이어 간다. 아니오 → `update.sh snooze` 하고 지금 판으로 계속한다.
+- `CHECK_NOTION <내 판>`: 사내 Notion 에서 받은 스킬이다. Notion 을 읽을 수 있으면 demo-video Skill 페이지 판 목록의 '최신' 판과 비교해, 새 판이 있으면 알리고 그 페이지의 설치 순서를 따르자고 한다. 읽을 수 없으면 넘어간다. GitHub 에서 받아 바꾸지 않는다.
+- `UP_TO_DATE`, `CHECK_SKIPPED`: 아무 말 없이 넘어간다.
+
 **두 단계 사이에는 사람이 확인하는 지점이 있다.**
 - 시나리오가 확정되기 전에는 드라이런하지 않는다.
 - 스토리보드 검토를 받기 전에는 녹화하지 않는다(드라이런 녹화도).
@@ -42,6 +47,8 @@ description: 웹 서비스 시연 영상을 촬영부터 편집까지 만든다.
   edit.md             편집 단계
   pitfalls.md         함정 모음 (aside repl · 계정 · 셸 · 서비스 동작)
   scripts/review_html.py  검토 HTML (storyboard · questions · narration · cuts)
+  scripts/update.sh   새 판 확인·업데이트 (GitHub 태그. 사내 Notion 판은 CHANNEL 파일로 구분)
+  scripts/doctor.sh   설치 점검
   scripts/shoot/      vdrive.js · lib.js · window.sh · record.sh · cgwin.py · vscreen.sh · marks.py · sync.js · sync_find.py · storyboard.py
   scripts/edit/       edit_clips.py · camera.py · make_cuts.py · overlay.py · narrate.py · contact_sheet.py · check.sh · preview.sh
   templates/          scene.js · run.sh · take.sh · scenario.md · review/ (검토 HTML 샘플)

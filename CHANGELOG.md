@@ -1,5 +1,11 @@
 # 바뀐 점
 
+## 1.2.0 (2026-12-16)
+
+- 공개: GitHub 공개 저장소(MIT)로 연다. `install.sh` 한 줄로 설치한다.
+- 업데이트: `/demo-video` 를 부를 때 하루 한 번 새 판을 확인하고(`scripts/update.sh check`), 있으면 바뀐 점을 보여 주며 업데이트할지 묻는다. 받는 것은 판 번호와 같은 태그뿐이고, 앞 판은 휴지통으로 옮긴다.
+- 사내 Notion 배포본은 `CHANNEL` 파일(notion)로 구분해, 판 확인을 Notion 페이지로 하고 GitHub 으로 바꾸지 않는다.
+
 ## 1.1.1 (2026-12-16)
 
 - 설치: 설치 파일 HTML 을 없앴다. Claude 가 Notion 페이지의 '설치 순서'를 읽고 최신 판과 내 판(`VERSION`)을 비교해, 같으면 끝내고 다르면 판 목록에서 받은 스킬 zip 으로 설치한다(`docs/INSTALL_GUIDE.md`).
