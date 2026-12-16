@@ -1,5 +1,10 @@
 # 바뀐 점
 
+## 1.3.0 (2026-12-16)
+
+- 사내 Notion 판도 자동 업데이트: 부를 때 하루 한 번 Notion 판 목록의 '최신' 판과 비교하고, 새 판이면 바뀐 점을 보여 주며 묻는다. 예라고 하면 Notion 파일 주소를 Aside 탭으로 열어 zip 을 받고(로그인 쿠키로 받아짐, `fetch()` 는 403), 판 번호와 사내판 표시를 확인한 뒤 교체한다(`update.sh apply-notion`).
+- 사내 페이지 주소는 공개 저장소에 넣지 않고 Notion 용 zip 의 `NOTION_SOURCE` 에만 넣는다(`tools/notion_source.local`).
+
 ## 1.2.1 (2026-12-16)
 
 - 고침: 판 확인이 GitHub raw 주소에서 실패하면 GitHub API 로 한 번 더 읽는다 (공개 직후 raw 가 몇 분 동안 예전 404 를 돌려준 적이 있음).

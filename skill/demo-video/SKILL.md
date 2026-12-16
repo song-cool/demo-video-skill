@@ -14,7 +14,9 @@ description: 웹 서비스 시연 영상을 촬영부터 편집까지 만든다.
 
 **시작할 때 새 판을 확인한다.** 스킬을 부르면 맨 먼저 `zsh ~/.claude/skills/demo-video/scripts/update.sh check` 를 돌린다. 하루에 한 번만 실제로 확인하고 몇 초 걸린다.
 - `UPDATE_AVAILABLE <내 판> <새 판>`: 아래 줄의 바뀐 점을 세 줄 안으로 줄여 보여 주고 "업데이트할까요?" 한 번 묻는다. 예 → `update.sh apply` 를 돌리고, 이 SKILL.md 를 다시 읽은 뒤 하던 일을 이어 간다. 아니오 → `update.sh snooze` 하고 지금 판으로 계속한다.
-- `CHECK_NOTION <내 판>`: 사내 Notion 에서 받은 스킬이다. Notion 을 읽을 수 있으면 demo-video Skill 페이지 판 목록의 '최신' 판과 비교해, 새 판이 있으면 알리고 그 페이지의 설치 순서를 따르자고 한다. 읽을 수 없으면 넘어간다. GitHub 에서 받아 바꾸지 않는다.
+- `CHECK_NOTION <내 판> <페이지> <판 목록>`: 사내 Notion 판이다(GitHub 에서 받아 바꾸지 않는다). Notion 연결이 있으면 판 목록(`collection://…`)에서 상태 '최신' 줄의 판과 '바뀐 점'을 읽는다. 내 판보다 새로우면 바뀐 점을 보여 주고 한 번 묻는다.
+  - 예 → 그 줄 페이지를 읽어 '스킬 zip' 의 `notion-file-block://…` 참조를 얻고, 파일 주소를 받아(`get_file_download_urls`) `update.sh apply-notion "<주소>" <판>` 을 돌린다. Aside 탭으로 받아 교체한다. 실패하면(대개 Aside 에 Notion 로그인이 안 됨) 오류 문구를 알리고 페이지의 설치 순서로 안내한다. 끝나면 이 SKILL.md 를 다시 읽고 이어 간다.
+  - 아니오 → `update.sh snooze`. Notion 연결이 없으면 아무 말 없이 넘어간다.
 - `UP_TO_DATE`, `CHECK_SKIPPED`: 아무 말 없이 넘어간다.
 
 **두 단계 사이에는 사람이 확인하는 지점이 있다.**

@@ -9,6 +9,7 @@
 - zip 은 파일 순서·시각을 고정해 같은 내용이면 같은 SHA-256 이 나온다.
 - 사내 설치는 Notion 페이지의 '설치 순서'(docs/INSTALL_GUIDE.md 와 같은 글)를 Claude 가 읽고 한다.
 - 공개 GitHub 경로는 이 도구가 필요 없다: 태그 vX.Y.Z 를 올리면 install.sh · update.sh 가 그 태그를 받는다.
+- 사내 페이지 주소는 tools/notion_source.local (git 에 안 올림)에서 읽어 zip 의 NOTION_SOURCE 에만 넣는다.
 """
 import argparse, hashlib, io, os, sys, zipfile
 
@@ -22,6 +23,19 @@ SKIP_NAMES = {".DS_Store", "__pycache__", "MANUAL.html"}   # MANUAL.html 은 doc
 SKIP_EXT = {".pyc"}
 FIXED_TIME = (2026, 1, 1, 0, 0, 0)
 EXEC_EXT = {".sh", ".py"}
+
+
+NOTION_SOURCE_FILE = os.path.join(ROOT, "tools", "notion_source.local")
+
+
+def notion_source():
+    """사내 Notion 페이지 주소와 판 목록(collection://…) 두 줄. git 에 올리지 않는 로컬 파일에서 읽는다."""
+    if not os.path.exists(NOTION_SOURCE_FILE):
+        sys.exit("tools/notion_source.local 없음: 첫 줄 Notion 페이지 주소, 둘째 줄 판 목록 collection://… 을 적는다 (git 에 안 올라감)")
+    lines = [l.strip() for l in open(NOTION_SOURCE_FILE, encoding="utf-8") if l.strip()]
+    if len(lines) < 2 or not lines[1].startswith("collection://"):
+        sys.exit("tools/notion_source.local 형식: 1줄 페이지 주소, 2줄 collection://…")
+    return ("\n".join(lines[:2]) + "\n").encode("utf-8")
 
 
 def read_version():
@@ -57,6 +71,7 @@ def build_zip(version):
             add(arc, open(full, "rb").read(), exe)
         add("MANUAL.html", manual_html(version).encode("utf-8"))
         add("CHANNEL", b"notion\n")   # 사내 Notion 배포본 표시: 판 확인을 GitHub 이 아니라 Notion 페이지로 한다
+        add("NOTION_SOURCE", notion_source())   # 사내 페이지 주소 · 판 목록. 공개 저장소에는 없다 (tools/notion_source.local)
     return buf.getvalue(), len(files) + 1
 
 
