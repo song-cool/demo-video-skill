@@ -34,11 +34,17 @@ die() { print -u2 -- "오류: $*"; exit 1; }
 channel() { if [[ -f ${SK}/CHANNEL ]]; then tr -d '[:space:]' < ${SK}/CHANNEL; else print -- github; fi; }
 local_ver() { cat ${SK}/VERSION 2>/dev/null || print -- 0.0.0; }
 newer() { python3 -c 'import sys;t=lambda v:tuple(int(x) for x in v.strip().split("."));sys.exit(0 if t(sys.argv[1])>t(sys.argv[2]) else 1)' $1 $2 2>/dev/null; }
-remote_ver() { curl -fsSL --max-time ${TIMEOUT_S} ${RAW}/skill/demo-video/VERSION 2>/dev/null | tr -d '[:space:]'; }
+API=https://api.github.com/repos/${REPO}/contents
+# raw 주소가 먼저, 안 되면 GitHub API (raw 는 비공개→공개 직후처럼 몇 분 동안 예전 404 를 돌려줄 때가 있다, 실측)
+fetch_file() {   # <저장소 안 경로>
+  curl -fsSL --max-time ${TIMEOUT_S} ${RAW}/$1 2>/dev/null \
+    || curl -fsSL --max-time ${TIMEOUT_S} -H 'Accept: application/vnd.github.raw' "${API}/$1?ref=${BRANCH}" 2>/dev/null
+}
+remote_ver() { fetch_file skill/demo-video/VERSION | tr -d '[:space:]'; }
 
 # CHANGELOG.md 에서 내 판보다 새 판의 절만 보여 준다
 changes_since() {
-  curl -fsSL --max-time ${TIMEOUT_S} ${RAW}/CHANGELOG.md 2>/dev/null | python3 -c '
+  fetch_file CHANGELOG.md | python3 -c '
 import re, sys
 mine = tuple(int(x) for x in sys.argv[1].split("."))
 out, keep = [], False
