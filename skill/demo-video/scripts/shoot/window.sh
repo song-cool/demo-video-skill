@@ -294,8 +294,10 @@ def video_scale(w_px, h_px):
     return 1.0 if m <= VIDEO_MAX_PX else VIDEO_MAX_PX / m
 
 
-def bmp_bbox(path, rgb=(255, 0, 255)):
-    """screencapture -t bmp 결과에서 rgb 색 픽셀의 바운딩 박스 [x, y, w, h] (표준 라이브러리만)."""
+def bmp_bbox(path):
+    """screencapture -t bmp 결과에서 자홍색(덮개) 픽셀의 바운딩 박스 [x, y, w, h] (표준 라이브러리만).
+    모니터 색 공간에 따라 #ff00ff 가 (255, 3, 255) 처럼 조금 바뀌어 찍히므로 범위로 찾는다 (실측: LG HDR 모니터)."""
+    import re
     b = open(path, "rb").read()
     off = int.from_bytes(b[10:14], "little")
     W = int.from_bytes(b[18:22], "little", signed=True)
@@ -305,23 +307,27 @@ def bmp_bbox(path, rgb=(255, 0, 255)):
         return None
     bpx = bpp // 8
     row = (W * bpx + 3) // 4 * 4
-    pat = bytes([rgb[2], rgb[1], rgb[0]])   # BGR
+    hi, lo = rb"[\xc8-\xff]", rb"[\x00-\x50]"          # 200 이상 / 80 이하
+    fwd = re.compile(hi + lo + hi + (rb"[\x00-\xff]" if bpx == 4 else b""))          # B G R (A)
+    rev = re.compile((rb"[\x00-\xff]" if bpx == 4 else b"") + hi + lo + hi)          # 뒤집은 줄: (A) R G B
     top_down = H < 0
     H = abs(H)
     xs0, xs1, ys = W, -1, []
     for y in range(0, H, 2):
         r0 = off + (y if top_down else H - 1 - y) * row
         line = b[r0:r0 + W * bpx]
-        i = line.find(pat)
-        while i >= 0 and i % bpx:
-            i = line.find(pat, i + 1)
-        if i < 0:
+        m = fwd.search(line)
+        while m and m.start() % bpx:
+            m = fwd.search(line, m.start() + 1)
+        if not m:
             continue
-        j = line.rfind(pat)
-        while j >= 0 and j % bpx:
-            j = line.rfind(pat, 0, j)
+        rl = line[::-1]
+        n = rev.search(rl)
+        while n and (len(rl) - n.start()) % bpx:
+            n = rev.search(rl, n.start() + 1)
+        last = (len(rl) - n.start()) // bpx - 1 if n else m.start() // bpx
         ys.append(y)
-        xs0, xs1 = min(xs0, i // bpx), max(xs1, j // bpx)
+        xs0, xs1 = min(xs0, m.start() // bpx), max(xs1, last)
     if not ys:
         return None
     return [xs0, ys[0], xs1 - xs0 + 1, ys[-1] - ys[0] + 2]
@@ -352,10 +358,24 @@ console.log('%sOK');''' % (json.dumps(tab), PAGE_MASK_MS, SENTINEL)
     finally:
         if os.path.exists(tmp):
             os.remove(tmp)
-        # 덮개가 사라질 때까지 기다린다
-        left = PAGE_MASK_MS / 1000 + 0.2 - (time.time() - t_mask)
-        if left > 0:
-            time.sleep(left)
+        # 덮개를 직접 지우고 남았는지 확인한다 (타이머는 예비. 덮개가 남으면 녹화가 자홍색으로 찍힌다, 실측)
+        clear_js = r"""
+const pc = await attachBrowserTab(%s);
+const left = await pc.evaluate(() => { document.querySelectorAll('#__dvpage').forEach(d => d.remove());
+  return document.querySelectorAll('#__dvpage').length; });
+console.log('%sLEFT' + left);""" % (json.dumps(tab), SENTINEL)
+        ok_clear = False
+        for _ in range(3):
+            code2, out2, err2 = run(["aside", "repl"] + (["--account", account] if account else []) + [clear_js])
+            if SENTINEL + "LEFT0" in out2 + err2:
+                ok_clear = True
+                break
+            time.sleep(0.5)
+        if not ok_clear:
+            left = PAGE_MASK_MS / 1000 + 0.2 - (time.time() - t_mask)
+            if left > 0:
+                time.sleep(left)
+            print("경고: 페이지 덮개를 지웠는지 확인하지 못함 → 녹화 전에 그 창이 자홍색이 아닌지 snap 으로 확인할 것", file=sys.stderr)
 
 
 def cmd_config(a):

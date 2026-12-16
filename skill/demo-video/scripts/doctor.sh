@@ -31,10 +31,18 @@ print -- "[촬영]"
 if have aside; then ok "Aside CLI $(aside --version 2>/dev/null | head -1)"; else miss "Aside CLI(aside) 없음" "Aside 앱에서 CLI 를 설치한다 (설치되면 ~/.local/bin/aside 가 생긴다). ~/.local/bin 이 PATH 에 있는지도 확인한다"; fi
 if pgrep -xq Aside; then ok "Aside 앱 실행 중"; else miss "Aside 앱이 꺼져 있음" "Aside 를 연다 (촬영할 서비스에 로그인해 둔다)"; fi
 TMP=$(mktemp -t dvdoctor).png
-if screencapture -x -R 0,0,8,8 ${TMP} 2>/dev/null && [[ -s ${TMP} ]]; then
-  ok "screencapture 동작 (처음 녹화할 때 macOS 가 '화면 기록' 권한을 물으면 허용한다)"
+# 기본 녹화 방식(창 단위)으로 시험한다: 화면에 보이는 창 하나를 골라 찍는다
+WID=$(osascript -l JavaScript -e 'ObjC.import("CoreGraphics"); const a=ObjC.deepUnwrap(ObjC.castRefToObject($.CGWindowListCopyWindowInfo($.kCGWindowListOptionOnScreenOnly|$.kCGWindowListExcludeDesktopElements,0)))||[]; const w=a.find(x=>x.kCGWindowLayer===0&&x.kCGWindowBounds.Width>200); w?w.kCGWindowNumber:""' 2>/dev/null)
+if [[ -n ${WID} ]] && screencapture -x -o -l ${WID} ${TMP} 2>/dev/null && [[ -s ${TMP} ]]; then
+  ok "창 단위 캡처 동작 (기본 녹화 방식. 처음 녹화할 때 macOS 가 '화면 기록' 권한을 물으면 허용한다)"
 else
-  miss "screencapture 실패" "시스템 설정 > 개인정보 보호 및 보안 > 화면 및 시스템 오디오 기록 에서 터미널(또는 Claude) 을 켠다"
+  miss "창 단위 캡처 실패" "시스템 설정 > 개인정보 보호 및 보안 > 화면 및 시스템 오디오 기록 에서 터미널(또는 Claude) 을 켠다"
+fi
+rm -f ${TMP}
+if screencapture -x -R 0,0,200,200 ${TMP} 2>/dev/null && [[ -s ${TMP} ]]; then
+  ok "영역 캡처 동작 (예전 방식 --mode region)"
+else
+  opt "영역 캡처 안 됨 (기본인 창 단위 녹화에는 영향 없음)" "여러 창을 한 화면에 찍는 --mode region 을 쓸 때만 필요하다. macOS 버전에 따라 'could not create image from rect' 로 실패한 적이 있다"
 fi
 rm -f ${TMP}
 if osascript -l JavaScript -e 'ObjC.import("CoreGraphics"); 1' >/dev/null 2>&1; then ok "osascript (창 번호 찾기·창 감시)"; else miss "osascript 실패" "macOS 기본 도구다. 터미널 권한을 확인한다"; fi
